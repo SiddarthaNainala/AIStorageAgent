@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# Logs
+*.log
+
+# Python cache
+.pytest_cache/
+.mypy_cache/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Environment files
+.env
+
+# OS Files
+Thumbs.db
+.DS_Store
+
+# Local generated reports
+reports/
+
+# Local JSON files
+*.json
+
+# Exception: Keep configuration JSON if needed
+!config/*.json
+
+# Temporary files
+*.tmp
+*.bak
+
+# SQLite
+*.db
+*.sqlite3

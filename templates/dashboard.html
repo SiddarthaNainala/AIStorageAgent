@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Enterprise AI Storage Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ====================================================== -->
+    <!-- Sidebar -->
+    <!-- ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            AI STORAGE
+
+            <span>Enterprise</span>
+
+        </div>
+
+        <nav>
+
+            <a href="#" class="active">
+
+                <span>🏠</span>
+
+                Dashboard
+
+            </a>
+
+            <a href="#">
+
+                <span>🌍</span>
+
+                Enterprise
+
+            </a>
+
+            <a href="#">
+
+                <span>🖥</span>
+
+                Servers
+
+            </a>
+
+            <a href="#">
+
+                <span>💽</span>
+
+                Mount Points
+
+            </a>
+
+            <a href="#">
+
+                <span>🗄</span>
+
+                Databases
+
+            </a>
+
+            <a href="#">
+
+                <span>📈</span>
+
+                Forecast
+
+            </a>
+
+            <a href="#">
+
+                <span>🤖</span>
+
+                AI Center
+
+            </a>
+
+            <a href="#">
+
+                <span>🧹</span>
+
+                Cleanup
+
+            </a>
+
+            <a href="#">
+
+                <span>📊</span>
+
+                Reports
+
+            </a>
+
+            <a href="#">
+
+                <span>⚙</span>
+
+                Settings
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- ====================================================== -->
+    <!-- Main -->
+    <!-- ====================================================== -->
+
+    <main class="content">
+
+        <!-- ===================================== -->
+        <!-- Header -->
+        <!-- ===================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+
+                    Enterprise AI Storage Operations Center
+
+                </h1>
+
+                <p>
+
+                    SQL Server Enterprise Monitoring Platform
+
+                </p>
+
+            </div>
+
+            <div class="toolbar">
+
+                <select id="environmentSelect">
+
+                    <option value="production">Production</option>
+
+                    <option value="test">Test</option>
+
+                    <option value="development">Development</option>
+
+                </select>
+
+                <select id="serverSelect">
+
+                    <option value="ALL">All Servers</option>
+
+                </select>
+
+                <button id="refreshBtn">
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- ===================================== -->
+        <!-- KPI -->
+        <!-- ===================================== -->
+
+        <section class="kpis">
+
+            <div class="kpi">
+
+                <div class="title">
+
+                    Total Capacity
+
+                </div>
+
+                <div id="capacityCard"
+                     class="value">
+
+                    --
+
+                </div>
+
+            </div>
+
+            <div class="kpi">
+
+                <div class="title">
+
+                    Used Space
+
+                </div>
+
+                <div id="usedCard"
+                     class="value">
+
+                    --
+
+                </div>
+
+            </div>
+
+            <div class="kpi">
+
+                <div class="title">
+
+                    Recoverable
+
+                </div>
+
+                <div id="recoverableCard"
+                     class="value">
+
+                    --
+
+                </div>
+
+            </div>
+
+            <div class="kpi">
+
+                <div class="title">
+
+                    AI Risk
+
+                </div>
+
+                <div id="riskCard"
+                     class="value critical">
+
+                    --
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===================================== -->
+        <!-- Charts -->
+        <!-- ===================================== -->
+
+        <section class="row">
+
+            <div class="panel large">
+
+                <div class="panel-title">
+
+                    Storage Utilization
+
+                </div>
+
+                <canvas id="storageChart"></canvas>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    Capacity Forecast
+
+                </div>
+
+                <canvas id="forecastChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- ===================================== -->
+        <!-- Enterprise -->
+        <!-- ===================================== -->
+
+        <section class="row">
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    Enterprise Servers
+
+                </div>
+
+                <div id="serverGrid">
+
+                    Loading...
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    AI Decision Center
+
+                </div>
+
+                <div id="decisionContainer">
+
+                    Loading...
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===================================== -->
+        <!-- Tables -->
+        <!-- ===================================== -->
+
+        <section class="row">
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    Largest Files
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>File</th>
+
+                        <th>Mount</th>
+
+                        <th>Size</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="largestFilesTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    Cleanup Center
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>File</th>
+
+                        <th>Size</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="cleanupTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>

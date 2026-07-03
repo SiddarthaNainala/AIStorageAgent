@@ -1,0 +1,35 @@
+{
+    "MonitoredMounts": [
+        "DATA_MP_1",
+        "DATA_MP_2",
+        "DATA_MP_3",
+        "DATA_MP_4",
+        "DATA_MP_5",
+
+        "LOG_MP_1",
+        "LOG_MP_2",
+
+        "SQLBACKUP_MP_1",
+        "SQLBACKUP_MP_2"
+    ],
+
+    "IgnoreFolders": [
+        "JSON",
+        "POWERSHELL_SCRIPTS"
+    ],
+
+    "Thresholds": {
+        "Healthy": 75,
+        "Warning": 80
+    },
+
+    "BackupRetentionDays": {
+        "FULL": 7,
+        "DIFF": 2,
+        "LOG": 1
+    },
+
+    "ForecastDailyGrowthPercent": 2,
+
+    "RefreshInterval": 5
+}
